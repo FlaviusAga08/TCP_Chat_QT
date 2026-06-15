@@ -1,40 +1,51 @@
-# TCP Client (Qt6)
+# TCP Chat Client
 
-A lightweight, GUI-based TCP client application built using the **Qt 6** framework. This application allows a user to connect to a specific TCP server via an IP address and port, set a custom username, and send/receive text messages in real time.
-
----
+A simple TCP chat client built with Qt6 (C++17). It connects to a TCP chat server, lets you pick a display name, and sends/receives messages in real time.
 
 ## Features
 
-* **Asynchronous Networking:** Utilizes `QTcpSocket` for non-blocking network communication.
-* **State-Driven UI:** UI buttons (`Connect`, `Disconnect`, `Send`) dynamically enable or disable based on the current socket connection status to prevent invalid operations.
-* **Identity Management:** Prompts the user for a nickname using a `QInputDialog` upon initiating a connection.
-* **Real-time Message Board:** Displays incoming and outgoing messages inside a `QListView` driven by a `QStringListModel`, featuring automatic scrolling to the newest messages.
-* **Robust Error Handling:** Catches socket errors and invalid port inputs, displaying user-friendly alerts via `QMessageBox`.
+- Connect to any TCP server by entering the host address and port
+- Set your display name on connect (via an input dialog)
+- Send messages prefixed with your name
+- Incoming messages are displayed in a scrollable list view that auto-scrolls to the latest message
+- Disconnect cleanly at any time
 
----
+## Requirements
 
-## Prerequisites
+- Qt 6 (Core, GUI, Widgets, Network modules)
+- C++17-compatible compiler (GCC, Clang, MSVC)
+- Qt Creator or `qmake` + `make`
 
-To build and run this project, you need:
+## Building
 
-* **Qt 6.x** (Modules required: `Core`, `Gui`, `Widgets`, `Network`)
-* **C++ Compiler** (C++17 or newer recommended)
-* **CMake** (version 3.16+) or **qmake**
+**With Qt Creator:**
+1. Open `TCP_Chat.pro` in Qt Creator.
+2. Select a Desktop kit and click **Build**.
 
----
+**From the command line:**
+```bash
+qmake TCP_Chat.pro
+make
+```
 
-## File Structure
+The compiled binary will be placed in the build output directory.
 
-* `main.cpp`: Entry point of the application; initializes the `QApplication` event loop and displays the main window.
-* `mainwindow.h` / `mainwindow.cpp`: Contains the core logic for the GUI, socket signal-slot connections, and data transmission.
-* `mainwindow.ui`: The XML file defining the visual layout (text fields for server/port/message, list view, and control buttons).
+## Usage
 
----
+1. Launch the application.
+2. Enter the **Server** address (default: `127.0.0.1`) and **Port** (default: `3000`).
+3. Click **Connect** — a dialog will prompt you for your display name.
+4. Type a message in the bottom text field and press **Send**.
+5. Click **Disconnect** to close the connection.
 
-## How It Works
+> The client expects a running TCP server on the specified host and port. It does not include a server component.
 
-1. **Connection Strategy:** When the "Connect" button is clicked, the application validates the port number, prompts for your name, and attempts to connect to the host with a 3-second timeout limit.
-2. **Data Protocol:** Messages are transmitted over TCP as a continuous UTF-8 encoded byte array formatted as:  
-   `[Name] [Message Space/Content]`
-3. **Data Reception:** The client continuously listens for incoming data via the `readyRead` signal, appending new chunks directly to the list view model.
+## Project Structure
+
+| File | Description |
+|---|---|
+| [main.cpp](main.cpp) | Application entry point |
+| [mainwindow.h](mainwindow.h) | `MainWindow` class declaration |
+| [mainwindow.cpp](mainwindow.cpp) | Connection logic, send/receive handling |
+| [mainwindow.ui](mainwindow.ui) | Qt Designer UI layout |
+| [TCP_Chat.pro](TCP_Chat.pro) | qmake project file |
